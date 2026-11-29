@@ -6,7 +6,7 @@ const SITE = {
   nom: "ClercÉtudiant",
   slogan: "L'actualité juridique, immobilière et notariale expliquée par des étudiants",
   emails: ["titouanleroy.1110@gmail.com", "lucasblaszak59300@gmail.com"],   // adresses affichées et utilisées pour « nous écrire »
-  logo: "logo.png"               // l'image du logo, à envoyer sur GitHub sous ce nom ; tant qu'elle est absente, une lettre en carré s'affiche
+  logo: "logo.jpg"               // l'image du logo, à envoyer sur GitHub sous ce nom ; tant qu'elle est absente, une lettre en carré s'affiche
 };
 
 SITE.emailsLien = SITE.emails.join(",");     // pour les liens « mailto: » (les deux destinataires)
