@@ -6,7 +6,7 @@ const SITE = {
   nom: "ClercÉtudiant",
   slogan: "L'actualité juridique, immobilière et notariale expliquée par des étudiants",
   emails: ["titouanleroy.1110@gmail.com", "lucasblaszak59300@gmail.com"],   // adresses affichées et utilisées pour « nous écrire »
-  logo: "logo.jpg"               // l'image du logo, à envoyer sur GitHub sous ce nom ; tant qu'elle est absente, une lettre en carré s'affiche
+  logo: "logo.png"               // l'image du logo, à envoyer sur GitHub sous ce nom ; tant qu'elle est absente, une lettre en carré s'affiche
 };
 
 SITE.emailsLien = SITE.emails.join(",");     // pour les liens « mailto: » (les deux destinataires)
@@ -19,8 +19,13 @@ function monogramme() {
 }
 
 /* Si le fichier du logo est introuvable, on affiche la lettre en carré */
+function texteLogo() {
+  return '<span class="logo-texte"><span class="logo-nom">' + SITE.nom + '</span>' +
+    '<span class="logo-slogan">' + SITE.slogan + "</span></span>";
+}
+
 function logoIntrouvable(img) {
-  img.outerHTML = monogramme();
+  img.outerHTML = monogramme() + texteLogo();
 }
 
 /* ---------- Menu : pages du site ---------- */
@@ -39,9 +44,10 @@ function formaterDate(iso) {
 /* ---------- En-tête et pied de page ---------- */
 function construireEntete() {
   const page = document.body.dataset.page;
+  // Si une image de logo est fournie, elle contient déjà le nom : on n'affiche que l'image.
   const logo = SITE.logo
-    ? '<img src="' + SITE.logo + '" alt="Logo ' + SITE.nom + '" onerror="logoIntrouvable(this)">'
-    : monogramme();
+    ? '<img src="' + SITE.logo + '" alt="' + SITE.nom + '" onerror="logoIntrouvable(this)">'
+    : monogramme() + texteLogo();
 
   const liens = PAGES.map(function (p) {
     return '<a href="' + p.href + '"' + (p.id === page ? ' class="actif" aria-current="page"' : "") + ">" + p.label + "</a>";
@@ -49,9 +55,7 @@ function construireEntete() {
 
   document.getElementById("entete").innerHTML =
     '<div class="conteneur">' +
-      '<a class="logo" href="index.html">' + logo +
-        '<span class="logo-texte"><span class="logo-nom">' + SITE.nom + '</span>' +
-        '<span class="logo-slogan">' + SITE.slogan + "</span></span></a>" +
+      '<a class="logo" href="index.html" aria-label="' + SITE.nom + ' - Accueil">' + logo + "</a>" +
       '<button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>' +
       '<nav class="menu" aria-label="Menu principal">' + liens + "</nav>" +
     "</div>";

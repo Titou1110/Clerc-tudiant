@@ -51,7 +51,8 @@ img { max-width: 100%; height: auto; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 104px;
+  padding: .4rem 0;
   gap: 1rem;
 }
 
@@ -63,7 +64,7 @@ img { max-width: 100%; height: auto; }
   color: var(--bleu);
 }
 
-.logo img { height: 48px; width: auto; display: block; }
+.logo img { height: 84px; width: auto; max-width: 100%; display: block; }
 
 .monogramme {
   width: 46px;
@@ -336,7 +337,7 @@ h2.titre-section::after {
   .menu {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--blanc);
@@ -346,5 +347,7 @@ h2.titre-section::after {
   }
   .menu.ouvert { display: flex; }
   .logo-slogan { display: none; }
+  .logo img { height: 52px; }
+  .entete .conteneur { min-height: 74px; }
   .une { padding: 1.3rem 1.2rem; }
 }
